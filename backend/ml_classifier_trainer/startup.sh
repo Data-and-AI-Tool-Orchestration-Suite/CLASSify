@@ -1,0 +1,1 @@
+cp clearml.conf ~/clearml.conf && python3 api.py

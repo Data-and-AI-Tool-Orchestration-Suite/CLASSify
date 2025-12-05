@@ -1,0 +1,862 @@
+html { height: 100%; }
+body { min-height: 100%; }
+
+main {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    height: auto;
+    height: 100%;
+    overflow-y: auto;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    padding-left:30px;
+    padding-right:30px;
+}
+
+#login-user {
+    color: white;
+}
+
+.admin-item {
+    display: none !important;
+}
+
+.display-text {
+    font-size: 1rem;
+}
+
+.bootstrap-select .dropdown-toggle {    
+    border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0 !important;
+}
+
+
+@media (min-width: 576px) {
+    .display-text {
+        font-size: 1.2rem;
+    }
+
+    .responsive-text {
+        font-size: .75rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .display-text {
+        font-size: 1.3rem;
+    }
+
+    .responsive-text {
+        font-size: .8rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .display-text {
+        font-size: 1.4rem;
+    }
+
+    .responsive-text {
+        font-size: .9rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .display-text {
+        font-size: 1.5rem;
+    }
+
+    .responsive-text {
+        font-size: 1rem;
+    }
+}
+
+/* Tooltip container */
+
+
+/*this was uneeded idk why its here, we use bootstrap tooltip not custom*/
+/*#tooltip {*/
+/*    visibility: hidden;*/
+/*    width: 250px;*/
+/*    background-color: black;*/
+/*    color: #fff;*/
+/*    padding: 6px;*/
+/*    border-radius: 6px;*/
+
+/*    !* Position the tooltip text - see examples below! *!*/
+/*    position: absolute;*/
+/*    z-index: 5000;*/
+/*}*/
+
+/* Customize Tooltips */
+
+/*.custom-tooltip {*/
+/*    position: relative;*/
+/*    !*display: inline-block;*!*/
+/*    !*border: 8px solid black; !*use this to check out the border of the custom tooltip box*!*!*/
+/*    !*max-width: 100%; !* prevents growing beyond column *!*!*/
+/*}*/
+
+/*.tooltip-inner {*/
+/*    background-color: green;*/
+/*    color: white;*/
+/*}*/
+
+.option-item {
+    display: inline-block;  /* Ensures the item doesn’t take up the full width of the container */
+    width: auto;            /* Optional: Set a specific width if needed */
+    max-width: 300px;       /* Limits the maximum width of the box */
+}
+
+.tooltip-inner{
+    --scale: 0;
+    --tooltip-color: black;
+    --tooltip-colortext: white;
+    --arrow-size: 10px;
+    --translate-y: 0%;
+
+    /*width: 100%;*/
+    max-width: 250px;           /* 👈 prevent ultra-wide tooltips */
+    min-width: 120px;           /* 👈 prevent super-narrow fragments */
+    /*left: 0;                     !* align with left of parent *!*/
+    /*transform: translateY(var(--translate-y)) scale(var(--scale)); !* remove center shift *!*/
+
+    background-color: var(--tooltip-color);
+    color: var(--tooltip-colortext);
+    text-align: center;
+    padding: 8px;
+    border-radius: 6px;
+
+    /*position: absolute;*/
+    /*z-index: 100;*/
+    /*bottom: 125%; !* Position above the element *!*/
+
+
+    font-size: 12px;
+    transition: 150ms transform;
+    transform-origin: bottom center;
+
+    /*word wrap stuff*/
+    word-wrap: break-word;  /* Ensures text wraps within the width */
+    overflow: hidden;  /* Prevents text from spilling out */
+    overflow-wrap: break-word;
+    white-space: normal; /* Ensures multi-line text */
+
+}
+
+.custom-tooltip:hover .tooltip-text {
+    --scale: 1;
+}
+
+#cover-spin {
+    position:fixed;
+    width:100%;
+    left:0;right:0;top:0;bottom:0;
+    background-color: rgba(255,255,255,0.7);
+    z-index:99999999999;
+    display:none;
+}
+
+@-webkit-keyframes spin {
+    from {-webkit-transform:rotate(0deg);}
+    to {-webkit-transform:rotate(360deg);}
+}
+
+@keyframes spin {
+    from {transform:rotate(0deg);}
+    to {transform:rotate(360deg);}
+}
+
+#cover-spin::after {
+    content:'';
+    display:block;
+    position:absolute;
+    left:48%;top:40%;
+    width:40px;height:40px;
+    border-style:solid;
+    border-color:black;
+    border-top-color:transparent;
+    border-width: 4px;
+    border-radius:50%;
+    -webkit-animation: spin .8s linear infinite;
+    animation: spin .8s linear infinite;
+}
+
+/*
+ * Fixes
+ */
+.btn-group-xs > .btn, .btn-xs {
+  padding: .25rem .4rem;
+  font-size: .875rem;
+  line-height: .5;
+  border-radius: .2rem;
+}
+
+table.dataTable tbody td {
+    vertical-align: middle;
+}
+
+table.table-bordered {
+    border-collapse: collapse;
+}
+
+.cell-middle tbody td {
+    vertical-align: middle !important;
+}
+
+.filled,
+.filledKey {
+    fill: #8888ff !important;
+}
+
+.found,
+.foundKey,
+.new,
+.newKey,
+.onShelf,
+.changeShelfSelected {
+    fill: coral !important;
+}
+
+
+.selected,
+.selectedKey {
+    fill: #cb0101 !important;
+    stroke-width: 2px;
+}
+
+#ColorKey {
+    max-height: 75px;
+}
+
+html,
+body {
+    height: 100%;
+    padding-top: 36px;
+}
+
+
+body {
+    font-size: .875rem;
+}
+
+
+
+.feather {
+    width: 16px;
+    height: 16px;
+    vertical-align: text-bottom;
+}
+
+aside {
+    /* padding-top: 70px; */
+}
+
+@media (min-width: 768px) {
+    .navbar-collapse {
+        flex-grow: 0;
+    }
+}
+
+.navbar .dropdown .api-key-button:hover {
+    color: gold !important;
+}
+
+/*
+ * Sidebar
+ */
+
+.sidebar {
+    position: fixed;
+    top: 70px;
+    bottom: calc(100vh - 70px);
+    z-index: 100; /* Behind the navbar */
+    padding: 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+}
+
+.sidebar-menu {
+    position: fixed;
+    top: 70px;
+    bottom: calc(100vh - 70px);
+    z-index: 100; /* Behind the navbar */
+}
+
+.sidebar ul {
+    justify-content: space-between !important;
+}
+
+.sidebar ul li a {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+@media (min-width: 768px) {
+    .sidebar ul {
+        justify-content: flex-start !important;
+    }
+}
+
+.sidebar-sticky {
+    position: fixed;
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    z-index: 999;
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    color: #333;
+}
+
+.sidebar .nav-link i {
+    min-width: 18px;
+    text-align: center;
+}
+
+.sidebar .nav-link.active {
+    color: #007bff !important;
+}
+
+.sidebar .nav-link:hover .feather,
+.sidebar .nav-link.active .feather {
+    color: inherit;
+}
+
+.sidebar-heading {
+    font-size: .75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+#columnsModal .modal-body .columns-div {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 10px;
+    max-height: 50vh;
+}
+
+.highlighted {
+    border: 2px solid red !important;
+    box-shadow: 0 0 5px red;
+}
+
+/*
+ * Utilities
+ */
+
+.border-top { border-top: 1px solid #e5e5e5; }
+.border-bottom { border-bottom: 1px solid #e5e5e5; }
+
+
+/*
+ *  Fixes
+ */
+.modal { overflow: auto !important; }
+
+/*
+ *  Collapsable Cards
+ */
+.card-header .fa {
+    transition: .3s transform ease-in-out;
+}
+
+a.collapsed, a.d-block,
+a.collapsed:hover, a.d-block:hover,
+a.collapsed:visited, a.d-block:visited {
+    color: black;
+    text-decoration: none;
+}
+
+/*
+ *  Components
+ */
+
+#components {
+    margin-top: 0;
+}
+
+@media screen and (min-width: 768px) {
+    #components {
+        margin-top: 0;
+    }
+}
+
+/*
+ *  ScrollNav
+ */
+
+#scroll-nav {
+    display: none;
+    padding: 0 0 0 10px;
+    margin: 0;
+}
+
+#scroll-nav-todo-header {
+    position: fixed;
+    top: 132px;
+}
+
+.scroll-nav-todo {
+    position: fixed;
+    background-color: #f8f9fa;
+    border: 1px solid #343a40!important;
+    border-radius: 5px;
+    padding: 5px;
+    margin-top: 20px;
+    max-height: calc(50vh - 85px);
+    overflow-y: scroll;
+    width: 100%;
+}
+
+#scroll-nav-components-header {
+    position: fixed;
+}
+
+.scroll-nav-components {
+    position: fixed;
+    background-color: #f8f9fa;
+    border: 1px solid #343a40!important;
+    border-radius: 5px;
+    padding: 5px;
+    overflow-y: scroll;
+    width: 100%;
+}
+
+@media screen and (min-width: 576px) {
+    #scroll-nav {
+        display: block;
+    }
+
+    #scroll-nav-todo-header {
+        top: 122px;
+    }
+
+    .scroll-nav-todo {
+        float: left;
+        max-height: calc(50vh - 100px);
+        width: 25%;
+    }
+
+    #scroll-nav-components-header {
+        top: calc(50vh + 60px);
+    }
+
+    .scroll-nav-components {
+        float: left;
+        top: calc(50vh + 90px);
+        max-height: calc(50vh - 100px);
+        width: 25%;
+     }
+}
+
+@media screen and (min-width: 768px) {
+    #scroll-nav-todo-header {
+        top: 85px;
+    }
+
+    .scroll-nav-todo {
+        max-height: calc(50vh - 80px);
+        width: 20%;
+    }
+
+    #scroll-nav-components-header {
+        top: calc(50vh + 40px);
+    }
+
+    .scroll-nav-components {
+        top: calc(50vh + 70px);
+        max-height: calc(50vh - 80px);
+        width: 20%;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    #navbarSupportedContent {
+        background-color: #ededed;
+        border-radius: 0 0 5px 5px;
+        --bs-gutter-x: 0rem !important;
+    }
+
+    #navbarSupportedContent ul {
+        align-items: end !important;
+        margin-right: 5px;
+    }
+
+    .nav-item a {
+        color: #000 !important;
+        text-align: right;
+    }
+
+    .nav-item .dropdown-menu {
+        border-radius: 0;
+    }
+}
+
+/*
+ * Footer Styling
+ */
+#footer-message {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    font-size: 14px;
+    text-align: center;
+    gap: 0;
+}
+
+/* All footer items */
+.footer-item {
+    padding-left: 10px;
+    padding-right: 10px;
+    border-left: 1px solid #ccc;
+}
+
+.footer-item:first-child {
+    border-left: none;
+}
+
+/* On mobile: stack items and hide bars */
+@media (max-width: 600px) {
+    #footer-message {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-item {
+        border-left: none;
+        padding: 5px 0;
+    }
+}
+
+
+/*
+ * Toastify Message Styling
+ */
+.toastify-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toastify-content h6,
+.toastify-content span {
+    margin: 0;
+}
+
+/*images*/
+
+.screenshot-container {
+    text-align: center; /* Centers the image horizontally */
+}
+
+.image-helper img {
+    width: 60vw;
+}
+
+
+/*buttons*/
+
+.selection-btns {
+    margin: 0 10% 0 10%;
+}
+
+.selection-btns a {
+    text-decoration: none;
+}
+
+.center-home-sects {
+    text-align:center;
+    border-radius: 5%;
+    padding: 5% 0 5% 0;
+    margin:0;
+    color: #606060;
+    -webkit-transition: background-color 100ms linear;
+    -ms-transition: background-color 100ms linear;
+    transition: background-color 100ms linear;
+}
+
+.center-home-sects:hover {
+    color: #fff;
+    background-color: #606060;
+}
+
+.center-home-sects:hover span{
+    color: #fff;
+}
+
+.center-home-sects span {
+    font-size: 10vw;
+    color: #606060;
+    -webkit-transition: background-color 100ms linear;
+    -ms-transition: background-color 100ms linear;
+    transition: background-color 100ms linear;
+}
+
+.slideshow-container {
+    max-width: 1000px;
+    position: relative;
+    margin: auto;
+    text-align:center;
+    height:70vh;
+}
+
+/* Hide the images by default */
+.slideshow-slide {
+    display: none;
+}
+
+/* Next & previous buttons */
+.prev_viz, .next_viz {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 16px;
+    color: gray;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next_viz {
+    right: -5%;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev_viz {
+    left: -5%;
+    border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev_viz:hover, .next_viz:hover {
+    background-color: rgba(0,0,0,0.8);
+}
+
+/* Tooltip container */
+#tooltip {
+    visibility: hidden;
+    width: 250px;
+    background-color: black;
+    color: #fff;
+    padding: 6px;
+    border-radius: 6px;
+
+    /* Position the tooltip text - see examples below! */
+    position: absolute;
+    z-index: 5000;
+}
+
+/* Upload Report Tips */
+#instruction-panel {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    color: #000;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    max-width: 400px;
+    z-index: 1051;
+    top: 60px; /* adjust based on modal header height */
+    right: 10px;
+    font-size: 0.9rem;
+}
+
+#site-help {
+    font-size: 1.2rem;
+    margin-left: 10px;
+    cursor: pointer;
+    color: #007bff;
+    position: relative;
+    z-index: 1052;
+}
+
+.modal-header .close {
+    display:none;
+}
+
+.notification-bubble {
+    position: absolute;
+    top: -0.1em; /* Adjust for vertical positioning */
+    right: -0.5em; /* Adjust for horizontal positioning */
+    /* transform: translate(50%, -50%); /* Alternative fine-tuning */
+    font-size: 0.75em; /* Make the badge smaller relative to the text */
+    line-height: 1;
+    background-color: gray;
+}
+
+.shap-plot-container {
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    min-height: 100px; /* So it's visible before the image loads */
+    width: 100%;
+    /*max-width: 800px; !* Or whatever max-width you prefer *!*/
+    margin-top: 20px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.shap-plot-container img {
+    /* Make the image responsive so it doesn't overflow the container */
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/*Class column mapping*/
+.mapping-container {
+    display: flex;
+    justify-content: space-between;
+}
+#stringColumn {
+    width: 85%;
+}
+#integerColumn {
+    width: 13%;
+}
+.integer-slot, .string-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    background-color: #f8f9fa;
+}
+.string-item {
+    cursor: grab;
+    background-color: #ffffff;
+    border: 1px dashed #adb5bd;
+    font-size: 1rem;
+}
+.string-item:active {
+    cursor: grabbing;
+}
+.integer-label {
+    font-weight: bold;
+    margin-right: 1rem;
+    color: #495057;
+    font-size: 1.1rem;
+}
+
+.mapping-modal-text {
+    font-size: 1rem;
+}
+/* Styles for drag-and-drop interaction */
+.dragging {
+    opacity: 0.5;
+    border-style: solid;
+}
+.drag-over {
+    background-color: #e9ecef;
+    border-color: #007bff;
+    border-style: solid;
+}
+
+/*Results page*/
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.sidebar-nav {
+    width: 215px; /* Adjust width as needed */
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    background-color: #c2c5c5 !important;
+    padding: 10px;
+    height: 100%; /* Full height of the app container */
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    overflow-y: auto; /* If many tabs */
+}
+
+.sidebar-nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: black;
+    font-size: 1rem;
+    /*font-weight: bold;*/
+    border-radius: 4px;
+    margin-bottom: 5px;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.sidebar-nav li a:hover {
+    background-color: #e7e7e7;
+}
+
+.sidebar-nav li a.active-tab {
+    background-color: #007bff; /* Active tab background color */
+    color: white;
+    font-weight: bold;
+}
+
+.content-area {
+    flex-grow: 1; /* Takes up the remaining space */
+    padding: 20px;
+    overflow-y: auto; /* If content is long */
+    height: 100%;
+    box-sizing: border-box; /* Include padding in height calculation */
+}
+
+.content-section {
+    display: none; /* Hide all content sections by default */
+    animation: fadeIn 0.5s; /* Optional: fade-in animation */
+}
+
+.content-section.active-content {
+    display: block; /* Show only the active content section */
+}
+
+/* Optional fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/*custom file upload modal*/
+
+.was-validated .custom-file-input:valid ~ .custom-file-label, .custom-file-input.is-valid ~ .custom-file-label {
+    border-color: #28a745;
+}
+
+.was-validated .custom-file-input:valid ~ .custom-file-label::after, .custom-file-input.is-valid ~ .custom-file-label::after {
+    border-color: inherit;
+}
+
+.was-validated .custom-file-input:valid ~ .valid-feedback,
+.was-validated .custom-file-input:valid ~ .valid-tooltip, .custom-file-input.is-valid ~ .valid-feedback,
+.custom-file-input.is-valid ~ .valid-tooltip {
+    display: block;
+}
+
+.was-validated .custom-file-input:valid:focus ~ .custom-file-label, .custom-file-input.is-valid:focus ~ .custom-file-label {
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.input-group > .custom-file {
+    position: relative;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    width: 1%;
+    margin-bottom: 0;
+}

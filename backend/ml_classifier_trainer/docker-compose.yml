@@ -1,0 +1,19 @@
+version: '3'
+services:
+  python:
+    container_name: classify-2-python
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - classify-2-python
+    ports:
+      - "5050:5050"
+    volumes:
+      - .:/workspace
+      - /opt/CLASSify-2/frontend/uploaded_reports:/uploaded_reports
+      - /opt/CLASSify-2/frontend/results:/results
+      - /opt/CLASSify-2/frontend/visualizations:/visualizations
+
+networks:
+  classify-2-python:

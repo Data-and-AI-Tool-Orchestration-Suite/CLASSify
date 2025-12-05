@@ -1,0 +1,46 @@
+version: "3.2"
+services:
+  php:
+    build: './php/'
+    networks:
+      - 25k-website-backend
+    restart: unless-stopped
+    volumes:
+      - ../25k-website-frontend/:/var/www/html/
+  apache:
+    build: './apache/'
+    depends_on:
+      - php
+      - postgres
+    networks:
+      - 25k-website-frontend
+      - 25k-website-backend
+    ports:
+      - "8082:80"
+    restart: unless-stopped
+    volumes:
+      - ../25k-website-frontend/:/var/www/html/
+  postgres:
+    build: './postgres/'
+    networks:
+      - 25k-website-backend
+    env_file: ".env"
+    ports:
+      - "5434:5432"
+    restart: unless-stopped
+    volumes:
+      - 25k-website-data:/var/lib/postgresql/data
+
+  # ml_classifier_trainer:
+  #   build: './ml_classifier_trainer/'
+  #   networks:
+  #     - 25k-website-backend
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ../25k-website-frontend/uploaded_reports/:/workspace/datasets/
+
+networks:
+  25k-website-frontend:
+  25k-website-backend:
+volumes:
+  25k-website-data:

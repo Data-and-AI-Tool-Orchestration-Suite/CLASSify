@@ -1,0 +1,17 @@
+.DS_Store
+.idea/
+venv/
+venv_new/
+__pycache__/
+*.csv
+config.ini
+*.joblib
+datasets/
+.env
+create_s3_bucket.py
+run_test_dataai.py
+testing_api.py
+clearml.conf
+cron_output.log
+logs/
+reports/

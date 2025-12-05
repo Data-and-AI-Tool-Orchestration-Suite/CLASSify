@@ -1,0 +1,9 @@
+vendor/
+files/
+composer.phar
+config.php
+data/
+.idea/
+composer.lock
+results/
+visualizations/

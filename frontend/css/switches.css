@@ -1,0 +1,91 @@
+
+.option-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0 12px 0;
+    font-family: system-ui, sans-serif;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    -webkit-align-items: center;  /* Safari fallback */
+    transition: opacity 0.3s ease;
+}
+
+/* The switch container */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+/* Hide the checkbox and remove default appearance */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+    -webkit-appearance: none;  /* Remove default styling on Safari */
+    appearance: none;
+}
+
+/* The slider background */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: background-color 0.3s ease;
+    -webkit-transition: background-color 0.3s ease;  /* Safari prefix */
+    border-radius: 22px;
+}
+
+/* The toggle knob */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: transform 0.3s ease;
+    -webkit-transition: -webkit-transform 0.3s ease; /* Safari prefix */
+    border-radius: 50%;
+    /* Explicitly set initial transform for consistency */
+    transform: translateX(0);
+    -webkit-transform: translateX(0);
+}
+
+/* When the checkbox is checked */
+.switch input:checked + .slider {
+    background-color: #007aff;
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(18px);
+    -webkit-transform: translateX(18px);
+}
+
+/* Label styling */
+.label-text {
+    font-size: 15px;
+    font-weight: 400;
+    color: #222;
+    margin-top: -9px;  /* Nudge text up slightly to center */
+    line-height: 1.4;
+}
+
+.switch input:disabled + .slider {
+    background-color: #eee;
+    cursor: not-allowed;
+    opacity: 0.6;
+}

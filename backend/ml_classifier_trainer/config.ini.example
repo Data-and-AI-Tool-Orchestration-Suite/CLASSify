@@ -1,0 +1,21 @@
+[API Server]
+api_ip = ''
+website_port = ''
+api_port = ''
+auth = ''
+api_key = ''
+automated_test_api_key = ''
+dataai_api_key = ''
+user_id = ''
+filepath = ''
+sender_email = ''
+email_app_password = ''
+queue = ''
+server = ''
+file_prefix = ''
+root_url = ''
+
+[S3 Server]
+aws_endpoint_url = ''
+aws_access_key_id = ''
+aws_secret_access_key = ''
